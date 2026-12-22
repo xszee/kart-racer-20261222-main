@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Harbor Kart Cup</title>
+<link rel="stylesheet" href="kart-style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game-canvas" width="1280" height="720" aria-label="Lantern Harbor Kart Cup game canvas"></canvas>
+
+  <div id="touch-controls" aria-label="Mouse and touch driving controls">
+    <div class="pad pad-left">
+      <button type="button" data-hold="left" title="Steer left (A / Left arrow)">&#9664;</button>
+      <button type="button" data-hold="right" title="Steer right (D / Right arrow)">&#9654;</button>
+    </div>
+    <div class="pad pad-right">
+      <button type="button" data-hold="drift" title="Drift (Shift / Space)">DRIFT</button>
+      <button type="button" data-press="item" title="Use item (E / Enter)">ITEM</button>
+      <button type="button" data-hold="brake" title="Brake and reverse (S / Down arrow)">BRAKE</button>
+      <button type="button" data-hold="gas" title="Accelerate (W / Up arrow)">GAS</button>
+    </div>
+  </div>
+
+  <p id="result-line" hidden></p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

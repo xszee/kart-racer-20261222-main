@@ -1,0 +1,94 @@
+/* Lantern Harbor Kart Cup page shell: one full-window stage, canvas letterboxed. */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #160b2e;
+  overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(255, 122, 61, 0.35), transparent 60%),
+    linear-gradient(#160b2e, #2b1150);
+}
+
+#game-canvas {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
+  background: #2b1150;
+  cursor: pointer;
+}
+
+/* Mouse driving pads sit over the lower corners of the stage. */
+#touch-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 18px 14px;
+}
+
+.pad {
+  display: flex;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.pad button {
+  pointer-events: auto;
+  min-width: 64px;
+  height: 54px;
+  padding: 0 14px;
+  border: 2px solid rgba(255, 214, 150, 0.75);
+  border-radius: 14px;
+  background: rgba(24, 10, 48, 0.55);
+  color: #ffe9c4;
+  font: 700 15px "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.pad button:hover {
+  background: rgba(92, 36, 110, 0.72);
+}
+
+.pad button.held {
+  background: rgba(255, 122, 61, 0.85);
+  color: #fff7e8;
+  transform: translateY(2px);
+}
+
+#result-line {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(10, 4, 28, 0.85);
+  color: #ffe9c4;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
